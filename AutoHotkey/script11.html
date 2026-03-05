@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roblox free scripts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1 style="margin-right: 20px;">Script 11: Basic HealthPack</h1>
+        <h3><pre class = "pre1"><code>
+local tool = script.Parent.Parent
+
+tool.Activated:Connect(function()
+	local character = tool.Parent
+	local humanoid = character:FindFirstChild("Humanoid")
+	if humanoid then
+		humanoid.Health = humanoid.Health + 100
+	end
+end)
+</code></pre></h3>
+
+        <h2>Note: This script should be the child of a tool, and the tool should be in Starterpack, the part/model that you want the player to hold should also be the child of the tool.</h2>
+         <h2>Note 2: This script will heal the player to max health instantly when they click while holding the tool.</h2>
+         <h2>Note 3: This make the player instantly get the item when they join the game.</h2>
+    </header>
+    <button onclick="location.href='index.html'">Back to front page</button>

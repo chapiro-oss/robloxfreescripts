@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roblox free scripts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1 style="margin-right: 20px;">Script 6: One-way Teleporter</h1>
+        <h3><pre class = "pre1"><code>local teleporter = script.Parent
+local destination = teleporter:WaitForChild("DestinationPart")
+local debounce = false
+
+function OnTouch(hit)
+	if debounce then return end
+	local character = hit.Parent
+	local humanoid = character:FindFirstChild("Humanoid")
+	if humanoid then
+		local rootPart = character:FindFirstChild("HumanoidRootPart")
+		if rootPart then
+			debounce = true
+		
+			character:PivotTo(destination.CFrame + Vector3.new(0, 5, 0))
+		
+			task.wait(1)
+			debounce = false
+		
+			
+		end
+	end
+end
+
+teleporter.Touched:Connect(OnTouch)
+        </code></pre></h3>
+
+        <h2>Note: This script should be the child of said teleporter.</h2>
+         <h2>Note 2: The destination part should be a child of the teleporter and named "DestinationPart".</h2>
+          <h2>Note 3: This is a one-way teleporter, meaning that players can only teleport from the teleporter to the destination, not the other way around.</h2>
+    </header>
+    <button onclick="location.href='index.html'">Back to front page</button>

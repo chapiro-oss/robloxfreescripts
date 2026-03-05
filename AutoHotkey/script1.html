@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roblox free scripts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1 style="margin-right: 20px;">Script 1: Basic Coin System</h1>
+        
+        <h3>
+<pre><code>
+local coin = script.Parent
+local debounce = false
+
+
+task.spawn(function()
+	while true do 
+		coin.CFrame = coin.CFrame * CFrame.Angles(0, math.rad(1), 0)
+		task.wait(0.01)
+	end
+end)
+
+local function onTouched(hit)
+    if debounce then return end
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid then
+	debounce = true
+		for i= 1, 10 do
+			coin.Transparency = coin.Transparency + 0.01
+			task.wait(0.050)
+			debounce = false
+		end
+		coin:Destroy()
+	end
+end
+
+coin.Touched:Connect(onTouched)</h3>
+<h2>Note: This script should be the child of said coin.</h2>
+<button onclick="location.href='index.html'">Back to front page</button>

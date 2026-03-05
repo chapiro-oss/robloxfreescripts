@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roblox free scripts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1 style="margin-right: 20px;">Script 3: Basic KillBrick</h1>
+
+        <h3><pre class = "pre1"><code>
+        local killPart = script.Parent
+
+local killPart = script.Parent
+local debounce = false
+
+
+killPart.BrickColor = BrickColor.new("Bright red")
+killPart.Material = Enum.Material.Neon
+
+killPart.Touched:Connect(function(hit)
+	if debounce then return end
+	local character = hit.Parent
+	local humanoid = character:FindFirstChild("Humanoid")
+	
+	if humanoid then
+		debounce = true
+		humanoid.Health = humanoid.Health - 100
+		task.wait(0.75)
+		debounce = false
+	end
+end)
+
+        </code></pre></h3>
+
+        <h2>Note: This script should be the child of said killbrick.</h2>
+    </header>
+    <h2>Note 2: The killbrick should be a part, if not, remove <pre class="pre1"><code>killPart.BrickColor = BrickColor.new("Bright red")
+killPart.Material = Enum.Material.Neon </code></pre></h2> 
+    <button onclick="location.href='index.html'">Back to front page</button>

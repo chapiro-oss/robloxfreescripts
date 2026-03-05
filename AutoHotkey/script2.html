@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roblox free scripts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1 style="margin-right: 20px;">Script 2: Coin System</h1>
+
+        <h3>
+<pre class = "pre1"><code> local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local coinEvent = ReplicatedStorage:WaitForChild("CoinCollected")
+local coin = script.Parent
+local debounce = false
+
+
+task.spawn(function()
+	while true do 
+		coin.CFrame = coin.CFrame * CFrame.Angles(0, math.rad(1), 0)
+		task.wait(0.01)
+	end
+end)
+
+local function onTouched(hit)
+	if debounce then return end
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid then
+		debounce = true
+		coinEvent:FireClient(game.Players:GetPlayerFromCharacter(hit.Parent))
+		for i= 1, 10 do
+			coin.Transparency = coin.Transparency + 0.1
+			task.wait(0.050)
+		end
+		coin:Destroy()
+	end
+end
+
+coin.Touched:Connect(onTouched)
+
+</code></pre></h3>
+
+<h2>Note: This script should be the child of said coin, and there should be a remote event in replicated storage named "CoinCollected".</h2>
+
+<h1>Script 2: Local script for the GUI</h1>
+
+
+
+<h3> <pre class = "pre2"><code>
+    local coinEvent = replicatedStorage:WaitForChild("CoinCollected")
+    local replicatedStorage = game:GetService("ReplicatedStorage")
+local coinCount = 0
+local label = script.Parent:WaitForChild("Frame"):WaitForChild("TextLabel")
+
+coinEvent.OnClientEvent:Connect(function()
+	coinCount += 1
+	label.Text = "Coins: " .. coinCount
+end)</h3>
+
+<h2>Note 2: This script should be a local script, the hierarchy should be: StarterGUI -> ScreenGui + Localscript -> Frame -> TextLabel</h2>
+
+	</header>
+	<button onclick="location.href='index.html'">Back to front page</button>
+

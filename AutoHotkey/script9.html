@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roblox free scripts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1 style="margin-right: 20px;">Script 9: Basic HealthPart</h1>
+        <h3><pre class = "pre1"><code>
+local HealthPart = script.Parent
+local debounce = false
+
+function OnTouch(hit)
+	if debounce then return end
+	local character = hit.Parent
+	local humanoid = character:FindFirstChild("Humanoid")
+	if humanoid then
+		debounce = true
+		humanoid.Health = humanoid.Health + 100
+		task.wait(1)
+		debounce = false
+	end
+end
+
+HealthPart.Touched:Connect(OnTouch)
+</code></pre></h3>
+
+        <h2>Note: This script should be the child of said healthpart.</h2>
+         <h2>Note 2: This script should be in a part, like a flat surface for example, if you want something more complex, email me and i'll figure it out!</h2>
+         <h2>Note 3: This script makes you regenerate to full health if you lost some.</h2>
+         <h2>Note 4: This only works if you set your players health maximum to 100. you can either change how much health it gives or email me to change it myself. </h2>
+    </header>
+    <button onclick="location.href='index.html'">Back to front page</button>

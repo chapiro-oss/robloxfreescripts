@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roblox free scripts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1 style="margin-right: 20px;">Script 10: Polished HealthPart</h1>
+        <h3><pre class = "pre1"><code>
+local HealthPart = script.Parent
+local debounce = false
+
+function OnTouch(hit)
+	if debounce then return end
+	local character = hit.Parent
+	local humanoid = character:FindFirstChild("Humanoid")
+	if humanoid then
+		debounce = true
+		for i = 1, 10 do
+			humanoid.Health = humanoid.Health + 10	
+			wait(0.1)
+		end
+		debounce = false
+	end
+end
+
+HealthPart.Touched:Connect(OnTouch)
+</code></pre></h3>
+
+        <h2>Note: This script should be the child of said healthpart.</h2>
+         <h2>Note 2: This script should be in a part, like a flat surface for example, if you want something more complex, email me and i'll figure it out!</h2>
+    </header>
+    <button onclick="location.href='index.html'">Back to front page</button>

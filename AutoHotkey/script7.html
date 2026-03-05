@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roblox free scripts</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1 style="margin-right: 20px;">Script 7: Two-way Teleporter</h1>
+<h2>First teleporter:</h2>
+<h3><pre class = "pre1"><code>
+local teleporter = script.Parent
+local destination = teleporter:WaitForChild("DestinationPart")
+local debounce = false
+
+function OnTouch(hit)
+	if debounce then return end
+	local character = hit.Parent
+	local humanoid = character:FindFirstChild("Humanoid")
+	if humanoid then
+		local rootPart = character:FindFirstChild("HumanoidRootPart")
+		if rootPart then
+			debounce = true
+		
+			character:PivotTo(destination.CFrame + Vector3.new(0, 5, 0))
+			local teleporter2Script = workspace:FindFirstChild("Teleporter2"):FindFirstChild("Script")
+			teleporter2Script.Disabled = true
+			
+		
+			task.wait(3)
+			teleporter2Script.Disabled = false
+			debounce = false
+		
+			
+		end
+	end
+end
+
+teleporter.Touched:Connect(OnTouch)
+        
+</code></pre></h3>
+
+<h2>Note: This script should be the child of said teleporter.</h2>
+<h2>Note 2: The teleporter part should be named "Teleporter1".</h2>
+<h2>Note 3: The destination part should be a child of the teleporter and named "DestinationPart".</h2>
+<h2>Note 4: This is a two-way teleporter, meaning that players can teleport from the teleporter to the destination and back.</h2>
+<h2>Note 5: The debounce time is 3 seconds, meaning that players can only teleport once every 3 seconds.</h2>
+<h2>Note 6: The teleporter and destination parts should be anchored and can be any shape, but should be big enough for players to touch.</h2>
+<h2>Note 7: The hierarchy should be set up correctly like this: Teleporter1 -> DestinationPart & Script</h2>
+
+<h2>Second teleporter:</h2>
+<h3><pre class = "pre1"><code>
+local teleporter = script.Parent
+local destination = teleporter:WaitForChild("DestinationPart")
+local debounce = false
+
+function OnTouch(hit)
+	if debounce then return end
+	local character = hit.Parent
+	local humanoid = character:FindFirstChild("Humanoid")
+	if humanoid then
+		local rootPart = character:FindFirstChild("HumanoidRootPart")
+		if rootPart then
+			debounce = true
+			local teleporter1Script = workspace:FindFirstChild("Teleporter"):FindFirstChild("Script")
+			teleporter1Script.Disabled = true
+
+			character:PivotTo(destination.CFrame + Vector3.new(0, 5, 0))
+
+			task.wait(3)
+			teleporter1Script.Disabled = false
+			debounce = false
+
+
+		end
+	end
+end
+
+teleporter.Touched:Connect(OnTouch)
+
+</code></pre></h3>
+
+<h2>Note: This script should be the child of said teleporter.</h2>
+<h2>Note 2: The teleporter part should be named "Teleporter2".</h2>
+<h2>Note 3: The destination part should be a child of the teleporter and named "DestinationPart".</h2>
+<h2>Note 4: This is a two-way teleporter, meaning that players can teleport from the teleporter to the destination and back.</h2>
+<h2>Note 5: The debounce time is 3 seconds, meaning that players can only teleport once every 3 seconds.</h2>
+<h2>Note 6: The teleporter and destination parts should be anchored and can be any shape, but should be big enough for players to touch.</h2>
+<h2>Note 7: The hierarchy should be set up correctly like this: Teleporter2 -> DestinationPart & Script</h2>
+</header>
+<button onclick="location.href='index.html'">Back to front page</button>
+
